@@ -99,16 +99,20 @@ public class UserController {
 
 
 
-    @GetMapping("/safe-shopping/{userId}/{minBalance}")
-    public ResponseEntity<?> safeShopping(@PathVariable String userId,@PathVariable double minBalance){
+    @GetMapping("/shop-within-budget/{userId}/{budget}")
+    public ResponseEntity<?> shopWithinBudget(@PathVariable String userId, @PathVariable double budget){
 
-        ArrayList<Product> products = userService.safeShopping(userId,minBalance);
+        ArrayList<Product> view = userService.shoppingWithinBudget(userId, budget);
 
-        if(products == null){
-            return ResponseEntity.status(400).body(new ApiResponse("Invalid user or minimum balance"));
+        if(view == null){
+            return ResponseEntity.status(400).body(new ApiResponse("Invalid user or budget"));
         }
 
-        return ResponseEntity.status(200).body(products);
+        if(view.isEmpty()){
+            return ResponseEntity.status(400).body(new ApiResponse("No products within your budget"));
+        }
+
+        return ResponseEntity.status(200).body(view);
     }
 
 
