@@ -45,27 +45,28 @@ public ArrayList<Product> getProducts(){
     }
 
 
-    public double bulkDiscount(String id,int quantity){
+    public String bulkDiscount(String id, int quantity) {
 
-        for(Product p:products){
-            if(p.getId().equals(id) && quantity>0){
+        for (Product p : products) {
+            if (p.getId().equals(id) && quantity > 0) {
 
-                double total = p.getPrice()*quantity;
+                double total = p.getPrice() * quantity;
+                double discount = 0;
 
-                if(quantity>=10){
-                    return total*0.80;
+                if (quantity >= 10) {
+                    discount = total * 0.20;
+                } else if (quantity >= 5) {
+                    discount = total * 0.10;
                 }
 
-                if(quantity>=5){
-                    return total*0.90;
-                }
+                double afterDiscount = total - discount;
 
-                return total;
+                return "Price before discount: " + total +
+                        "\n Discount: " + discount +
+                        "\n Price after discount: " + afterDiscount;
             }
+
         }
-        return -1;
+        return null;
     }
-
-
-
 }
