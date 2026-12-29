@@ -69,9 +69,9 @@ public class ProductController {
     @GetMapping("/bulk-discount/{id}/{quantity}")
     public ResponseEntity<?> bulkDiscount(@PathVariable String id, @PathVariable int quantity){
 
-        double totalPrice = productService.bulkDiscount(id,quantity);
+        String totalPrice = productService.bulkDiscount(id,quantity);
 
-        if(totalPrice == -1){
+        if(totalPrice == null){
             return ResponseEntity.status(400).body(new ApiResponse("Invalid product or quantity"));
         }
 
