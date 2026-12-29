@@ -50,10 +50,10 @@ public class UserService {
     }
 
     public MerchantStock buyProduct(String userId, String productId, String merchantId) {
-        System.out.println(users.size());
-        System.out.println(productService.getProducts().size());
-        System.out.println(merchantService.getMerchant().size());
-        System.out.println(merchantStockService.getMerchantStocks().size());
+        System.out.println(users.size());//I used these to check where the error was
+        System.out.println(productService.getProducts().size());//I used these to check where the error was
+        System.out.println(merchantService.getMerchant().size());//I used these to check where the error was
+        System.out.println(merchantStockService.getMerchantStocks().size());//I used these to check where the error was
         for (User u : users) {
             if (u.getId().equals(userId)) {
 
@@ -100,16 +100,15 @@ public class UserService {
     }
 
 
-    public ArrayList<Product> safeShopping(String userId, double minimumBalance) {
+    public ArrayList<Product> shoppingWithinBudget(String userId, double budget){
 
         ArrayList<Product> result = new ArrayList<>();
 
-        for (User u : users) {
-            if (u.getId().equals(userId) && minimumBalance >= 0) {
+        for(User u : users){
+            if(u.getId().equals(userId) && budget > 0){
 
-                for (Product p : productService.getProducts()) {
-
-                    if (u.getBalance() - p.getPrice() >= minimumBalance) {
+                for(Product p : productService.getProducts()){
+                    if(p.getPrice() <= budget && p.getPrice() <= u.getBalance()){
                         result.add(p);
                     }
                 }
@@ -118,7 +117,6 @@ public class UserService {
         }
         return null;
     }
-
 
     public User transferBalance(String senderId, String receiverId, double amount) {
 
